@@ -127,6 +127,50 @@
   .band p { font:400 13px/1.55 var(--font-ui); color:var(--tx-1); }
   .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--tx-1); }
 
+  /* data entry — rectangles with a black baseline */
+  .fgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); box-shadow:var(--shadow-1); border-radius:var(--r); overflow:hidden; }
+  .fcard { background:var(--white); padding:var(--space-6); display:flex; flex-direction:column; }
+  .flab { font:var(--text-label); letter-spacing:var(--track-label); text-transform:uppercase; color:var(--tx-3); margin-bottom:10px; display:flex; align-items:center; gap:7px; }
+  .req { width:7px; height:7px; background:var(--blue); display:inline-block; flex:none; }
+  /* baseline field: rectangle, strong black baseline — not a box */
+  .fld { background:var(--zone); border:none; border-bottom:1.5px solid var(--black); border-radius:var(--r) var(--r) 0 0; color:var(--tx-1);
+    font:400 13px/1.4 var(--font-ui); padding:9px 11px; outline:none; width:100%; transition:border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .fld::placeholder { color:var(--tx-3); }
+  .fld.mono { font:400 13px/1.4 var(--font-mono); letter-spacing:0.02em; }
+  .fld.num { font:400 13px/1.4 var(--font-mono); text-align:right; }
+  textarea.fld { resize:vertical; min-height:64px; }
+  /* states */
+  .fld.focus { border-bottom-color:var(--blue); box-shadow:inset 0 -1px 0 0 var(--blue); background:var(--white); }
+  .fld.filled { background:var(--white); }
+  .fld.dis { background:var(--zone); color:var(--tx-3); border-bottom-color:var(--rule-mid); cursor:not-allowed; }
+  .fld.err { border-bottom-color:var(--bad); box-shadow:inset 0 -1px 0 0 var(--bad); background:var(--bad-bg); }
+  .fld.good { border-bottom-color:var(--ok); box-shadow:inset 0 -1px 0 0 var(--ok); background:var(--ok-bg); }
+  .fnote { font:400 11px/1.4 var(--font-mono); letter-spacing:0.03em; margin-top:6px; display:flex; align-items:center; gap:6px; }
+  .fnote.bad { color:var(--bad); } .fnote.good { color:var(--ok); }
+  .fnote i { width:6px; height:6px; background:currentColor; display:inline-block; flex:none; }
+  /* select — rectangle with baseline + caret */
+  .fsel { position:relative; }
+  .fsel .car { position:absolute; right:11px; top:50%; transform:translateY(-50%); font:400 10px/1 var(--font-mono); color:var(--tx-2); pointer-events:none; }
+  .fmenu { margin-top:1px; background:var(--white); box-shadow:var(--shadow-1); border-radius:var(--r); padding:4px 0; }
+  .fmenu div { padding:8px 11px; font:400 12.5px/1 var(--font-ui); color:var(--tx-1); }
+  .fmenu div.on { background:var(--blue-tint); color:var(--blue); }
+  /* square pick controls — checkbox & radio */
+  .pick { display:flex; align-items:center; gap:10px; font:400 13px/1.5 var(--font-ui); color:var(--tx-1); padding:5px 0; cursor:default; }
+  .pick .box { width:16px; height:16px; flex:none; border:1.5px solid var(--black); border-radius:var(--r); background:var(--white); position:relative; }
+  .pick .box.on { background:var(--blue); border-color:var(--blue); }
+  .pick .box.on::after { content:""; position:absolute; left:4px; top:1px; width:5px; height:9px; border:solid #fff; border-width:0 1.5px 1.5px 0; transform:rotate(40deg); }
+  .pick .box.rad { border-radius:50%; }
+  .pick .box.rad.on { background:var(--white); }
+  .pick .box.rad.on::after { content:""; position:absolute; left:3px; top:3px; width:8px; height:8px; border:none; border-radius:50%; background:var(--blue); transform:none; }
+  .pick .box.dis { border-color:var(--rule-mid); background:var(--zone); }
+  .pick.off { color:var(--tx-3); }
+  /* toggle — square track, blue when on */
+  .tgl { display:flex; align-items:center; gap:10px; font:400 13px/1.5 var(--font-ui); color:var(--tx-1); padding:5px 0; }
+  .tgl .trk { width:34px; height:18px; flex:none; background:var(--rule-mid); border-radius:var(--r); position:relative; transition:background var(--t-fast) var(--ease); }
+  .tgl .trk .kn { position:absolute; top:2px; left:2px; width:14px; height:14px; background:var(--white); border-radius:2px; transition:left var(--t-fast) var(--ease); }
+  .tgl .trk.on { background:var(--blue); } .tgl .trk.on .kn { left:18px; }
+  @media (max-width:880px){ .fgrid{grid-template-columns:1fr;} }
+
   /* principles */
   .princ { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule); box-shadow:var(--shadow-1); border-radius:var(--r); overflow:hidden; }
   .pcard { background:var(--white); padding:var(--space-8); }
@@ -216,6 +260,7 @@
     <a class="ntab" href="screens.html">Product</a>
     <a class="ntab" href="web.html">Website</a>
     <a class="ntab" href="slides.html">Slides</a>
+    <a class="ntab" href="ai-hub.html">AI Hub</a>
     <span class="nspacer"></span>
   </div>
 </nav>
@@ -233,6 +278,7 @@
   <a href="#cards">Cards</a>
   <a href="#overlays">Overlays</a>
   <a href="#tables">Tables</a>
+  <a href="#inputs">Data entry</a>
   <a href="#comp">Components</a>
   <a href="#princ">Principles</a>
   <a href="#world">In the world</a>
@@ -699,6 +745,109 @@
       <div class="pcard"><b>Status ranks the rows</b><p>Tinted badges — green moving, amber waiting, red stopped, gray inert — let 2,000 rows sort themselves at a glance without a single loud pixel.</p></div>
       <div class="pcard"><b>Lists are registers in miniature</b><p>Action queues, RFI groups, activity feeds — same anatomy: badge, title, mono references, keyboard affordance. One grammar, learned once.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="inputs">
+  <div class="wrap">
+    <div class="idx">11b — Data entry</div>
+    <h2>Every value has a correct field</h2>
+    <p class="sub">Entry is the one place the product asks instead of reads, so it asks precisely. The type of the value chooses the control — text takes the sans, refs and quantities take the mono, decisions get only the options that exist. Every field is a rectangle with a black baseline; blue means focus, the status tints mean the value passed or failed. A blue square marks what's required.</p>
+    <div class="fgrid">
+      <div class="fcard">
+        <div class="flab"><span class="req"></span>Text — default</div>
+        <input class="fld" type="text" placeholder="Pour location" />
+        <div class="fnote" style="color:var(--tx-3)">At rest: black baseline, no box. For names, titles, locations.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Text — focus</div>
+        <input class="fld focus" type="text" value="Core L+04, west pour" />
+        <div class="fnote" style="color:var(--blue)">Focus moves the baseline to blue — the active place.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Text — filled</div>
+        <input class="fld filled" type="text" value="Battersea Phase 3" />
+        <div class="fnote" style="color:var(--tx-3)">A committed value sits on white; the baseline holds black.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="flab">Reference — mono</div>
+        <input class="fld mono filled" type="text" value="DR-1182 · REV P4" />
+        <div class="fnote" style="color:var(--tx-3)">Engineering refs take the mono. Uppercase on entry, no autocorrect.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab"><span class="req"></span>Quantity — numeric</div>
+        <input class="fld num filled" type="text" inputmode="decimal" value="412.50 m³" />
+        <div class="fnote" style="color:var(--tx-3)">Right-aligned tabular figures; the unit travels with the value.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Date</div>
+        <input class="fld mono filled" type="text" value="11 JUN 2026" />
+        <div class="fnote" style="color:var(--tx-3)">Dates are measured, so they are mono. One format, project-wide.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="flab"><span class="req"></span>Reference — error</div>
+        <input class="fld mono err" type="text" value="DR-11" />
+        <div class="fnote bad"><i></i>Red baseline. Ref must match DR-0000 · REV P0.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Reference — success</div>
+        <input class="fld mono good" type="text" value="DR-1182 · REV P4" />
+        <div class="fnote good"><i></i>Green baseline. Validated against the register.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Text — disabled</div>
+        <input class="fld dis" type="text" value="Locked after issue" disabled />
+        <div class="fnote" style="color:var(--tx-3)">Inert: gray baseline, dimmed value, no focus.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="flab">Long text</div>
+        <textarea class="fld filled">3 structural drawings at C-07/L+04 are blocking RFI #4182. Reissue before the pour 6 hold point.</textarea>
+        <div class="fnote" style="color:var(--tx-3)">Narrative entry. Resizes vertically; mono never sets prose.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab"><span class="req"></span>Select — one of many</div>
+        <div class="fsel">
+          <div class="fld focus" style="cursor:default">Discipline — Structural</div>
+          <span class="car">▾</span>
+        </div>
+        <div class="fmenu">
+          <div>Architectural</div>
+          <div class="on">Structural</div>
+          <div>MEP</div>
+        </div>
+        <div class="fnote" style="color:var(--tx-3)">Dropdown past five options; the chosen row takes the blue tint.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Choose one — radio</div>
+        <label class="pick"><span class="box rad on"></span>Hold point</label>
+        <label class="pick"><span class="box rad"></span>Witness point</label>
+        <label class="pick off"><span class="box rad dis"></span>Surveillance — n/a</label>
+        <div class="fnote" style="color:var(--tx-3)">Square-cornered round marker. All choices stay on screen.</div>
+      </div>
+
+      <div class="fcard">
+        <div class="flab">Choose many — checkbox</div>
+        <label class="pick"><span class="box on"></span>Drawings</label>
+        <label class="pick"><span class="box on"></span>Specifications</label>
+        <label class="pick"><span class="box"></span>Method statements</label>
+        <div class="fnote" style="color:var(--tx-3)">Squares, blue when set. Checks don't act until the form does.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Toggle — applies now</div>
+        <label class="tgl"><span class="trk on"><span class="kn"></span></span>Notify approvers on upload</label>
+        <label class="tgl"><span class="trk"><span class="kn"></span></span>Lock revision after issue</label>
+        <div class="fnote" style="color:var(--tx-3)">A square track for states that take effect immediately. Blue is on.</div>
+      </div>
+      <div class="fcard">
+        <div class="flab">Numeric — error</div>
+        <input class="fld num err" type="text" inputmode="decimal" value="-12.00 m³" />
+        <div class="fnote bad"><i></i>Quantity can't be negative on a pour record.</div>
+      </div>
+    </div>
+    <p class="rule-note">One focus behavior on every field — black baseline goes blue. Validation borrows the site's status tints: red stopped, green cleared, never blue. Required is a blue square on the label, and the value's type, not the layout, picks the control.</p>
   </div>
 </section>
 

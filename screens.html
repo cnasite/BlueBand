@@ -107,6 +107,51 @@
   .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--tx-1); }
   .btn-band { background:var(--blue); color:#fff; font:500 11px/1 var(--font-mono); padding:9px 13px; border:none; border-radius:var(--r); cursor:pointer; white-space:nowrap; align-self:flex-start; }
 
+  /* ===== Asite Intelligence — the floating assistant =====
+     Pinned bottom-right of the canvas, never a row in the stack.
+     Closed: a quiet white trigger pill with a blue square-spark.
+     Open: a LIGHT elevated panel — white surface, a single thin
+     blue top rule and a whisper of --blue-tint only on the header.
+     It reads; nothing it shows writes. Mono for the ⌘I hint, every
+     ref and every figure. (Canonical with ai-hub .ipanel/.ipill.) */
+  .ai-blob { position:absolute; right:26px; bottom:26px; z-index:7; cursor:pointer; }
+  .ai-tag { display:inline-flex; align-items:center; gap:9px; font:500 12.5px/1 var(--font-mono); letter-spacing:0.02em; color:var(--blue);
+    background:var(--white); border:1px solid var(--rule); box-shadow:var(--shadow-2); border-radius:var(--r); padding:11px 15px; white-space:nowrap; }
+  .ai-tag .xh { flex:none; stroke:var(--blue); fill:none; stroke-width:1.5; stroke-linecap:square; }
+  .ai-tag .u-kbd { margin-left:2px; }
+  .ai-blob:hover .ai-tag { background:var(--zone); }
+  .ai-blob.open .ai-tag { display:none; }
+
+  .ai-panel { position:absolute; right:0; bottom:0; width:min(400px, calc(100% - 52px)); text-align:left; cursor:default;
+    background:var(--white); box-shadow:var(--shadow-2); border-radius:var(--r); border-top:2px solid var(--blue);
+    display:none; flex-direction:column; overflow:hidden; }
+  .ai-blob.open .ai-panel { display:flex; }
+  .ai-hd { display:flex; align-items:center; gap:9px; padding:13px 16px; border-bottom:1px solid var(--rule); background:var(--blue-tint); }
+  .ai-hd .xh { flex:none; stroke:var(--blue); fill:none; stroke-width:1.5; stroke-linecap:square; }
+  .ai-hd b { font:var(--text-label); letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); }
+  .ai-hd .reg { margin-left:auto; font:400 9px/1 var(--font-mono); letter-spacing:0.08em; color:var(--tx-3); }
+  .ai-hd .x { stroke:var(--tx-3); fill:none; stroke-width:1.5; stroke-linecap:square; cursor:pointer; flex:none; margin-left:10px; }
+  .ai-bd { padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .ai-q { align-self:flex-end; max-width:86%; background:var(--zone); border-radius:var(--r);
+    padding:9px 13px; font:400 12.5px/1.5 var(--font-ui); color:var(--tx-1); }
+  .ai-a { font:400 13px/1.6 var(--font-ui); color:var(--tx-1); }
+  .ai-a b { color:var(--tx-1); font-weight:600; }
+  .ai-a .mono { font:500 11.5px/1 var(--font-mono); color:var(--blue); }
+  .ai-rd { display:flex; align-items:center; gap:10px; border-top:1px solid var(--rule);
+    padding:9px 0; font:400 12px/1.4 var(--font-ui); color:var(--tx-2); }
+  .ai-rd i { width:8px; height:8px; flex:none; display:inline-block; }
+  .ai-rd .rf { font:500 11px/1 var(--font-mono); color:var(--blue); flex:none; }
+  .ai-rd .tm { margin-left:auto; font:400 9px/1 var(--font-mono); letter-spacing:0.06em; color:var(--tx-3); white-space:nowrap; }
+  .ai-act { display:flex; gap:8px; }
+  .ai-act .btn-ai { background:var(--blue); color:#fff; font:500 11px/1 var(--font-mono); letter-spacing:0.03em;
+    padding:9px 13px; border:none; border-radius:var(--r); cursor:pointer; white-space:nowrap; }
+  .ai-act .btn-ai:hover { background:var(--blue-press); }
+  .ai-act .btn-ai.sec { background:var(--white); color:var(--tx-1); border:1px solid var(--black); }
+  .ai-src { font:400 9px/1.6 var(--font-mono); letter-spacing:0.07em; color:var(--tx-3); }
+  .ai-in { display:flex; align-items:center; gap:9px; padding:12px 16px; border-top:1px solid var(--rule);
+    font:400 12px/1 var(--font-ui); color:var(--tx-3); }
+  .ai-in .u-kbd { margin-left:auto; }
+
   /* register — an inset plane, held off the frame by air */
   .reg { margin:var(--space-12) var(--space-8) var(--space-16); box-shadow:var(--shadow-1); border-radius:var(--r); overflow:hidden; background:var(--white); }
   .rowact { display:flex; gap:10px; justify-content:flex-end; }
@@ -377,6 +422,7 @@
     <a class="ntab on" href="screens.html">Product</a>
     <a class="ntab" href="web.html">Website</a>
     <a class="ntab" href="slides.html">Slides</a>
+    <a class="ntab" href="ai-hub.html">AI Hub</a>
     <span class="nspacer"></span>
   </div>
 </nav>
@@ -520,6 +566,18 @@
       <div class="pj"><div class="nm2">Crossway Depot <span class="u-badge ok" style="margin-left:auto"><i></i>ON PLAN</span></div><div class="loc">LEEDS · INFRASTRUCTURE</div><div class="pbar"><i style="width:52%"></i></div><div class="meta3"><span>52%</span><span>23 RFIS</span></div></div>
       <div class="pj"><div class="nm2">Harbour Quarter <span class="u-badge ok" style="margin-left:auto"><i></i>ON PLAN</span></div><div class="loc">SYDNEY · MIXED USE</div><div class="pbar"><i style="width:90%"></i></div><div class="meta3"><span>90%</span><span>6 RFIS</span></div></div>
       <div class="pj" style="display:flex; align-items:center; justify-content:center; box-shadow:none; border:1.5px dashed var(--rule-mid)"><span style="font:500 12px/1 var(--font-ui); color:var(--tx-3)">View all 12 →</span></div>
+    </div>
+    <div class="ai-blob" role="button" aria-label="Asite Intelligence">
+      <span class="ai-tag"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg>Ask Asite Intelligence <span class="u-kbd">⌘I</span></span>
+      <div class="ai-panel">
+        <div class="ai-hd"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg><b>Asite Intelligence</b><span class="reg">CITES THE REGISTER</span><svg class="x" width="13" height="13" viewBox="0 0 20 20"><path d="M5 5 L15 15 M15 5 L5 15"/></svg></div>
+        <div class="ai-bd">
+          <div class="ai-a">Three sites carry a hold across the portfolio. <b>JM Mall Complex</b> is the exposure — two held RFIs against a 38% line.</div>
+          <div class="ai-rd"><i style="background:var(--bad)"></i><span class="rf">JM-MALL</span>2 held · 61 RFIs<span class="tm">DUBAI</span></div>
+          <div class="ai-src">SOURCES: PORTFOLIO REGISTER · RISK INDEX WK 24</div>
+        </div>
+        <div class="ai-in">Ask about the portfolio…<span class="u-kbd">⌘I</span></div>
+      </div>
     </div>
   </div>
   <div class="wrap notes" style="grid-template-columns:repeat(2,1fr)">
@@ -951,6 +1009,23 @@
       <span class="cnt" style="font:var(--text-mono); font-size:11px; color:var(--tx-3)">10 OPEN · 42 TOTAL · AVG RESPONSE 1.8 DAYS</span>
     </div>
     </div>
+
+    <div class="ai-blob open" role="button" aria-label="Asite Intelligence">
+      <span class="ai-tag"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg>Ask Asite Intelligence <span class="u-kbd">⌘I</span></span>
+      <div class="ai-panel">
+        <div class="ai-hd"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg><b>Asite Intelligence</b><span class="reg">CITES THE REGISTER</span><svg class="x" width="13" height="13" viewBox="0 0 20 20"><path d="M5 5 L15 15 M15 5 L5 15"/></svg></div>
+        <div class="ai-bd">
+          <div class="ai-q">What's holding pour 6?</div>
+          <div class="ai-a">One hold. <b><span class="mono">RFI-4182</span> — slab pour clash at C-07/L+04.</b> Ball is in your court, held 2 days. Three structural drawings sit behind it; the pour 6 hold point releases on your sign-off.</div>
+          <div class="ai-rd"><i style="background:var(--bad)"></i><span class="rf">RFI-4182</span>Slab pour clash<span class="tm">HELD 2D</span></div>
+          <div class="ai-rd"><i style="background:var(--warn)"></i><span class="rf">DR-1182</span>Core wall reinforcement<span class="tm">REVIEW</span></div>
+          <div class="ai-rd"><i style="background:var(--warn)"></i><span class="rf">DR-1181</span>Slab edge detail<span class="tm">REVIEW</span></div>
+          <div class="ai-act"><button class="btn-ai">OPEN RFI-4182</button><button class="btn-ai sec">DRAFT RESPONSE</button></div>
+          <div class="ai-src">SOURCES: RFI REGISTER · DOC REGISTER · POUR PLAN REV C — NOTHING WRITES WITHOUT YOU</div>
+        </div>
+        <div class="ai-in">Ask about this project…<span class="u-kbd">⌘I</span></div>
+      </div>
+    </div>
   </div>
 
   <div class="wrap notes">
@@ -1028,6 +1103,18 @@
           <i style="background:#C6CAD1"></i><i style="background:#9CA3AD"></i><i style="background:#6B7280"></i><i style="background:#9CA3AD"></i><i style="background:#C6CAD1"></i><i style="background:#9CA3AD"></i><i style="background:#C6CAD1"></i><i style="background:#9CA3AD"></i><i style="background:#6B7280"></i><i style="background:#0A47E8"></i><i style="background:#9CA3AD"></i><i style="background:#B2B8C0"></i><i style="background:#C6CAD1"></i><i style="background:#E2E4E9"></i>
         </div>
         <div class="legend" style="margin-top:14px"><span><i style="background:#E2E4E9"></i>quiet</span><span><i style="background:#9CA3AD"></i>busy</span><span><i style="background:#0A47E8"></i>record — 412m³ pour day</span></div>
+      </div>
+    </div>
+    <div class="ai-blob" role="button" aria-label="Asite Intelligence">
+      <span class="ai-tag"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg>Ask Asite Intelligence <span class="u-kbd">⌘I</span></span>
+      <div class="ai-panel">
+        <div class="ai-hd"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg><b>Asite Intelligence</b><span class="reg">CITES THE REGISTER</span><svg class="x" width="13" height="13" viewBox="0 0 20 20"><path d="M5 5 L15 15 M15 5 L5 15"/></svg></div>
+        <div class="ai-bd">
+          <div class="ai-a">Structural response time is the watch line — <b><span class="mono">2.4d</span> median</b>, drifting above the all-discipline trend for three weeks.</div>
+          <div class="ai-rd"><i style="background:var(--warn)"></i><span class="rf">STR</span>Response drift<span class="tm">+0.6D / 3WK</span></div>
+          <div class="ai-src">SOURCES: WORKFLOW LOG 12WK · RFI REGISTER</div>
+        </div>
+        <div class="ai-in">Ask about the analytics…<span class="u-kbd">⌘I</span></div>
       </div>
     </div>
   </div>
@@ -1161,6 +1248,18 @@
       <div class="fcard" style="box-shadow:none; border:1.5px dashed var(--rule-mid)">
         <div class="thumb" style="background:none; color:var(--tx-3); font:500 11px/1 var(--font-ui)">＋ New from template</div>
         <b style="color:var(--tx-3)">Create document</b><div class="meta2">NATIVE · VERSIONED</div>
+      </div>
+    </div>
+    <div class="ai-blob" role="button" aria-label="Asite Intelligence">
+      <span class="ai-tag"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg>Ask Asite Intelligence <span class="u-kbd">⌘I</span></span>
+      <div class="ai-panel">
+        <div class="ai-hd"><svg class="xh" width="16" height="16" viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12"/><path d="M10 1.5 V4 M10 16 V18.5 M1.5 10 H4 M16 10 H18.5 M10 7.5 V12.5 M7.5 10 H12.5"/></svg><b>Asite Intelligence</b><span class="reg">CITES THE REGISTER</span><svg class="x" width="13" height="13" viewBox="0 0 20 20"><path d="M5 5 L15 15 M15 5 L5 15"/></svg></div>
+        <div class="ai-bd">
+          <div class="ai-a">The <b>Structure</b> folder holds the blocked work — <b><span class="mono">DR-1182</span> rev P5</b> is the latest, sitting behind the held RFI.</div>
+          <div class="ai-rd"><i style="background:var(--bad)"></i><span class="rf">DR-1182</span>Core wall reinforcement<span class="tm">REV P5</span></div>
+          <div class="ai-src">SOURCES: FILE INDEX · DOC REGISTER · RFI-4182</div>
+        </div>
+        <div class="ai-in">Ask about these files…<span class="u-kbd">⌘I</span></div>
       </div>
     </div>
   </div>
