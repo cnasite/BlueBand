@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asite BlueBand — Slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css?v=4">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--white); color:var(--tx-2); font:var(--text-body); -webkit-font-smoothing:antialiased; }
+  ::selection { background:rgba(10,71,232,0.25); color:var(--black); }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 var(--space-8); }
+
+  nav { position:sticky; top:0; z-index:50; background:var(--black); }
+  nav .wrap { display:flex; align-items:center; gap:6px; height:52px; white-space:nowrap; }
+  .nav-mark { display:flex; align-items:center; gap:10px; margin-right:24px; text-decoration:none; }
+  .nav-mark span { font:600 14px/1 var(--font-ui); color:var(--tn-1); }
+  .ntab { font:500 12.5px/1 var(--font-ui); color:var(--tn-2); text-decoration:none; padding:7px 12px;
+    border-radius:var(--r); transition:color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .ntab:hover { color:var(--tn-1); background:var(--black-2); }
+  .ntab.on { color:var(--blue-bright); background:var(--black-2); }
+  .nspacer { margin-left:auto; }
+
+  /* floating on-page nav — section anchors live here, not in the top bar */
+  .fnav { position:fixed; top:50%; right:18px; transform:translateY(-50%); z-index:60;
+    display:flex; flex-direction:column; gap:1px; padding:8px 6px; max-height:80vh; overflow:auto;
+    background:var(--white); border:1px solid var(--rule); box-shadow:0 12px 32px rgba(11,13,17,0.12); }
+  .fnav .fcap { font:var(--text-label); letter-spacing:var(--track-label); text-transform:uppercase;
+    color:var(--tx-3); padding:4px 9px 8px; }
+  .fnav a { display:flex; align-items:center; gap:8px; font:500 11.5px/1 var(--font-ui); color:var(--tx-2);
+    text-decoration:none; padding:6px 9px; white-space:nowrap;
+    transition:color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); }
+  .fnav a::before { content:""; width:4px; height:4px; background:var(--rule-mid); flex:none; }
+  .fnav a:hover { color:var(--tx-1); background:var(--zone); }
+  .fnav a.on { color:var(--blue); background:var(--blue-tint); }
+  .fnav a.on::before { background:var(--blue); }
+  @media (max-width:1280px){ .fnav{ display:none; } }
+
+  .page-head { padding:100px 0 var(--space-12); }
+  .idx { font:var(--text-label); letter-spacing:var(--track-label); text-transform:uppercase; color:#fff; background:var(--blue);
+    border-radius:var(--r); display:inline-block; padding:6px 10px; margin-bottom:var(--space-4); }
+  .page-head h1 { font:var(--text-h1); letter-spacing:var(--track-h); color:var(--tx-1); }
+  .page-head p { max-width:640px; margin-top:var(--space-4); line-height:1.75; }
+
+  .sb-head { display:flex; align-items:baseline; gap:var(--space-4); margin:var(--space-12) 0 var(--space-6); }
+  .sb-head .num { font:var(--text-mono); font-size:11px; color:var(--tx-3); }
+  .sb-head h2 { font:var(--text-h2); letter-spacing:var(--track-h); color:var(--tx-1); }
+  .sb-head p { font:var(--text-small); color:var(--tx-3); margin-left:auto; max-width:400px; text-align:right; }
+
+  .slide { width:min(1100px, calc(100vw - 48px)); aspect-ratio:16/9; margin:0 auto var(--space-8); position:relative; left:50%; transform:translateX(-50%);
+    background:var(--white); box-shadow:var(--shadow-1); border-radius:var(--r); overflow:hidden;
+    padding:52px 64px; display:flex; flex-direction:column; }
+  .kick { font:500 11px/1 var(--font-mono); color:var(--blue); letter-spacing:0.08em; }
+  .display { font:600 clamp(34px,4.6vw,60px)/1.1 var(--font-ui); letter-spacing:-0.025em; color:var(--tx-1); }
+  .sq { display:inline-block; width:0.42em; height:0.42em; background:var(--blue); margin-left:0.18em; }
+  .sfoot { display:flex; gap:28px; font:500 9.5px/1 var(--font-mono); color:var(--tx-3); letter-spacing:0.06em; margin-top:auto; padding-top:24px; }
+  .kpis2 { display:flex; gap:0; margin:36px 0 28px; }
+  .kpis2 .k { padding:0 36px; }
+  .kpis2 .k:first-child { padding-left:0; }
+  .kpis2 .n { font:500 42px/1 var(--font-mono); letter-spacing:-0.03em; color:var(--tx-1); }
+  .kpis2 .n em { font-style:normal; color:var(--blue); }
+  .kpis2 .l { font:400 12px/1.5 var(--font-ui); color:var(--tx-3); margin-top:8px; }
+  .rtbl { width:100%; border-collapse:collapse; font:400 12px/1.6 var(--font-mono); }
+  .rtbl td { padding:8px 0; border-top:1px solid var(--rule); color:var(--tx-2); }
+  .rtbl td:first-child { color:var(--tx-1); width:96px; }
+  .bars { display:flex; gap:7px; align-items:flex-end; height:110px; margin-top:10px; }
+  .bars div { flex:1; background:var(--rule); }
+  .bars .hot { background:var(--blue); }
+  .mini2 { background:#fff; box-shadow:var(--shadow-2); border-radius:var(--r); overflow:hidden; font-size:12px; }
+  .mini2 .mh { background:var(--black); color:var(--tn-1); display:flex; align-items:center; gap:8px; padding:9px 14px; font:600 11.5px/1 var(--font-ui); }
+  .mini2 .row { display:flex; align-items:center; gap:10px; padding:10px 14px; border-top:1px solid var(--rule); }
+  .mini2 .rf { font:400 10.5px/1 var(--font-mono); color:var(--tx-3); width:70px; flex:none; }
+  .mini2 .tt { flex:1; font:500 12px/1.3 var(--font-ui); color:var(--tx-1); }
+  .mini2 .row.sel { background:var(--blue-tint); }
+
+  footer { padding:var(--space-8) 0; }
+  footer .wrap { display:flex; justify-content:space-between; font:var(--text-small); color:var(--tx-3); }
+  footer a { color:var(--tx-2); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="amark" viewBox="0 0 377 396">
+      <path class="m-body" fill-rule="evenodd" clip-rule="evenodd" d="M62.2865 5.49758C48.8039 8.10323 56.8012 26.2896 96.8901 24.907L230.691 23.7371C236.176 23.7371 246.532 24.588 249.3 27.4595L289.645 50.804C305.024 61.4393 295.182 59.8972 284.519 60.2162L126.367 65.5339C108.835 66.1188 106.169 68.2459 92.3788 58.3019C41.4218 21.4505 7.3821 5.49758 0 62.1838C0.615175 118.905 1.24744 175.769 1.89679 232.774C2.81955 245.377 24.4532 247.451 24.8121 231.498C24.8121 174.174 24.8121 126.74 24.8121 69.4158C24.8121 58.036 29.9385 56.6002 40.1915 65.3744L68.0794 92.4412C77.6146 100.949 77.9735 111.106 77.8709 125.411V295.895C77.2045 307.806 80.6905 323.653 66.4389 308.817L36.7055 276.273C19.0192 263.404 17.7888 283.132 21.3261 288.929C40.5132 319.361 61.7558 348.344 84.8942 375.66C102.734 396.452 99.2996 396.93 123.804 395.016L343.473 372.682C360.39 370.555 375.821 354.017 377 322.004V155.987C374.744 121.316 341.115 122.858 343.012 155.987L344.242 307.487C343.575 328.439 341.73 328.758 316.2 334.501C296.566 338.808 200.496 351.677 146.412 348.539C126.777 347.423 120.421 342.477 120.421 325.993V134.557C120.421 109.564 136.261 101.322 159.074 99.9923L352.444 91.6968C383.203 83.7735 358.186 49.1555 343.473 42.4021C327.683 35.436 273.189 9.96441 249.095 2.04111C244.671 0.289835 239.91 -0.348017 235.202 0.179926L62.2865 5.49758Z"/>
+      <path class="m-arrow" fill-rule="evenodd" clip-rule="evenodd" d="M152.769 227.51L152.41 197.784L251.607 191.722L205.212 150.776L247.864 149.234L300.975 199.432L236.689 267.924L202.854 264.627L249.351 217.991L152.769 227.51Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="nav-mark" href="index.html">
+      <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
+      <span>Asite</span>
+    </a>
+    <a class="ntab" href="index.html">Language</a>
+    <a class="ntab" href="screens.html">Product</a>
+    <a class="ntab" href="web.html">Website</a>
+    <a class="ntab on" href="slides.html">Slides</a>
+    <span class="nspacer"></span>
+  </div>
+</nav>
+
+<aside class="fnav" aria-label="On this page">
+  <div class="fcap">On this page</div>
+  <a href="#t1">Title</a>
+  <a href="#t2">Divider</a>
+  <a href="#t3">Report</a>
+  <a href="#t4">Demo</a>
+  <a href="#t5">Close</a>
+  <a href="#t6">Illustrated</a>
+</aside>
+
+<div class="page-head wrap">
+  <div class="idx">BlueBand · Slides</div>
+  <h1>Slide system</h1>
+  <p>Six canonical slide types. Plex carries everything; figures are mono because they're measurements; the blue square closes the big statements the way a full stop signs a contract. The Blueprint field is the divider — the one slide where the system inverts.</p>
+</div>
+
+<div class="wrap sb-head" id="t1"><span class="num">SLD.01</span><h2>Title</h2><p>White, the mark, one statement closed by the blue square. Presenter data in mono on the scale rule.</p></div>
+<div class="slide on-light">
+  <svg width="40" height="42" viewBox="0 0 377 396"><use href="#amark"/></svg>
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center">
+    <div class="kick">QUARTERLY PROGRAMME REVIEW</div>
+    <div class="display" style="margin-top:18px">On the record<span class="sq"></span></div>
+    <p style="margin-top:22px; max-width:480px; font-size:16px; line-height:1.65">Battersea Phase 3 — information management performance, Q2 2026.</p>
+  </div>
+  <div style="position:relative; height:14px">
+    <div style="position:absolute; left:0; right:0; top:6px; height:2px; background:var(--black)"></div>
+    <span style="position:absolute; right:0; top:1px; width:12px; height:12px; background:var(--blue)"></span>
+  </div>
+  <div class="sfoot" style="padding-top:14px"><span>ASITE · JV</span><span>11 JUN 2026</span><span style="margin-left:auto">C. NJOKU · INFORMATION MANAGER</span></div>
+</div>
+
+<div class="wrap sb-head" id="t2"><span class="num">SLD.02</span><h2>Divider — The Blueprint Field</h2><p>The section break inverts to the record: white linework, bright marker, one instruction.</p></div>
+<div class="slide" style="background:var(--blue-deep)">
+  <div style="display:flex; align-items:center; gap:12px">
+    <svg width="32" height="34" viewBox="0 0 377 396" style="--mark-body:#FFFFFF; --mark-arrow:#6E94FF"><use href="#amark"/></svg>
+    <span style="font:500 11px/1 var(--font-mono); color:#8FA6E8; letter-spacing:0.08em">SECTION 02 / 04</span>
+  </div>
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; position:relative">
+    <svg style="position:absolute; right:0; top:50%; transform:translateY(-50%)" width="300" height="220" viewBox="0 0 300 220">
+      <g fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.5"><rect x="60" y="30" width="160" height="120"/><line x1="60" y1="74" x2="220" y2="74"/><line x1="138" y1="74" x2="138" y2="150"/><line x1="220" y1="88" x2="268" y2="88"/></g>
+      <rect x="262" y="82" width="12" height="12" fill="#6E94FF"/>
+      <g stroke="#FFFFFF" stroke-width="0.6" opacity="0.35"><line x1="40" y1="180" x2="280" y2="180"/><line x1="40" y1="174" x2="40" y2="186"/><line x1="280" y1="174" x2="280" y2="186"/></g>
+    </svg>
+    <div class="display" style="color:#fff; max-width:560px">The register<span class="sq" style="background:#6E94FF"></span></div>
+    <p style="margin-top:18px; max-width:460px; font:400 16px/1.65 var(--font-ui); color:#CBD8FB">Two decisions hold the next pour. Nothing on the following slides moves until they're signed.</p>
+  </div>
+  <div class="sfoot" style="color:#8FA6E8"><span>RFI-4182 · SLAB POUR CLASH</span><span>DR-1182 · REV P5 REVIEW</span><span style="margin-left:auto">RELEASED ON SIGN-OFF</span></div>
+</div>
+
+<div class="wrap sb-head" id="t3"><span class="num">SLD.03</span><h2>Report</h2><p>Mono figures, a risk register excerpt, deliverable bars with this week in blue.</p></div>
+<div class="slide on-light">
+  <div class="kick">Q2 · INFORMATION PERFORMANCE</div>
+  <h3 style="font:600 28px/1.2 var(--font-ui); letter-spacing:-0.015em; color:var(--tx-1); margin-top:14px">The register held.</h3>
+  <div class="kpis2">
+    <div class="k"><div class="n">99.2<em>%</em></div><div class="l">register health</div></div>
+    <div class="k"><div class="n">1.8<em>d</em></div><div class="l">median RFI response</div></div>
+    <div class="k"><div class="n">2,481</div><div class="l">controlled documents</div></div>
+    <div class="k"><div class="n">18</div><div class="l">documents converted</div></div>
+  </div>
+  <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:48px">
+    <div>
+      <div style="font:500 10px/1.4 var(--font-mono); color:var(--tx-3); letter-spacing:0.08em; margin-bottom:8px">OPEN RISKS</div>
+      <table class="rtbl">
+        <tr><td>RFI-4182</td><td>Slab pour clash — holds pour 6</td><td style="color:var(--bad); text-align:right">2D HELD</td></tr>
+        <tr><td>DR-1182</td><td>Core wall reinforcement — P5 in review</td><td style="color:var(--warn); text-align:right">DUE WED</td></tr>
+        <tr><td>CONV-018</td><td>Subcontractor brief — verify one field</td><td style="text-align:right">TODAY</td></tr>
+      </table>
+    </div>
+    <div>
+      <div style="font:500 10px/1.4 var(--font-mono); color:var(--tx-3); letter-spacing:0.08em; margin-bottom:8px">DELIVERABLES / WEEK</div>
+      <div class="bars"><div style="height:35%"></div><div style="height:48%"></div><div style="height:42%"></div><div style="height:66%"></div><div style="height:58%"></div><div style="height:72%"></div><div style="height:50%"></div><div style="height:80%"></div><div style="height:64%"></div><div style="height:90%"></div><div class="hot" style="height:96%"></div><div style="height:44%; opacity:0.5"></div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>ASITE · QPR Q2</span><span style="margin-left:auto">14 / 22</span></div>
+</div>
+
+<div class="wrap sb-head" id="t4"><span class="num">SLD.04</span><h2>Product demo</h2><p>Claim left, the live register right — the app frame is the image.</p></div>
+<div class="slide on-light">
+  <div class="kick">CONVERT · NEW</div>
+  <div style="flex:1; display:grid; grid-template-columns:1fr 1.1fr; gap:48px; align-items:center">
+    <div>
+      <div class="display" style="font-size:clamp(28px,3.4vw,42px)">Paper, on the record</div>
+      <p style="margin-top:16px; max-width:380px; font-size:14.5px; line-height:1.7">Briefs, forms and site scans become editable, versioned documents — with per-field confidence and one amber ask when a human eye is needed.</p>
+      <div style="display:flex; gap:8px; margin-top:22px">
+        <span style="font:400 10.5px/1 var(--font-mono); background:var(--zone); border-radius:var(--r); padding:7px 11px; color:var(--tx-2); letter-spacing:0.04em">PDF · DOCX · SCANS</span>
+        <span class="u-badge ok"><i></i>FULL AUDIT</span>
+      </div>
+    </div>
+    <div class="mini2">
+      <div class="mh"><svg width="14" height="15" viewBox="0 0 377 396"><use href="#amark"/></svg>Convert — queue<span style="margin-left:auto; font:400 9px/1 var(--font-mono); color:var(--tn-3)">3 ITEMS</span></div>
+      <div class="row"><span class="rf">BRIEF-PKG2</span><span class="tt">Subcontractor brief — groundworks</span><span style="font:400 10px var(--font-mono); color:var(--tx-3)">64%</span></div>
+      <div class="row sel"><span class="rf">P-1119</span><span class="tt">Pour card (site scan, handwriting)</span><span class="u-badge ok"><i></i>DONE</span></div>
+      <div class="row"><span class="rf">PERMIT-CR</span><span class="tt">Crane oversail application</span><span class="u-badge mute"><i></i>QUEUED</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>ASITE · PRODUCT</span><span style="margin-left:auto">17 / 22</span></div>
+</div>
+
+<div class="wrap sb-head" id="t5"><span class="num">SLD.05</span><h2>Close</h2><p>Mark, one line, the ask. Nothing else.</p></div>
+<div class="slide on-light" style="align-items:center; text-align:center">
+  <div style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center">
+    <svg width="48" height="50" viewBox="0 0 377 396" style="margin-bottom:28px"><use href="#amark"/></svg>
+    <div class="display" style="font-size:clamp(32px,4.2vw,52px)">Sharp. Structured. Locked<span class="sq"></span></div>
+    <p style="margin-top:18px; font-size:15px">Decision at the next steering meeting — direction sign-off.</p>
+  </div>
+  <div class="sfoot" style="width:100%"><span>ASITE · BLUEBAND</span><span style="margin-left:auto">22 / 22</span></div>
+</div>
+
+<div class="wrap sb-head" id="t6"><span class="num">SLD.06</span><h2>Illustrated — Filled Isometry</h2><p>The roadmap as monument: quarters as slabs, the current one solid blue.</p></div>
+<div class="slide on-light">
+  <div class="kick">ROADMAP · FY26</div>
+  <div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center">
+    <svg width="100%" viewBox="0 0 480 315" fill="none">
+      <path d="M90 240 L240 165 L390 240 L240 315 Z" fill="#E2E4E9"/>
+      <path d="M160 212 L240 172 L320 212 L240 252 Z" fill="#C6CAD1"/>
+      <path d="M160 212 L240 252 L240 270 L160 230 Z" fill="#9CA3AD"/>
+      <path d="M320 212 L240 252 L240 270 L320 230 Z" fill="#B2B8C0"/>
+      <path d="M172 158 L240 124 L308 158 L240 192 Z" fill="#0A47E8"/>
+      <path d="M172 158 L240 192 L240 208 L172 174 Z" fill="#062269"/>
+      <path d="M308 158 L240 192 L240 208 L308 174 Z" fill="#0635B8"/>
+      <path d="M184 108 L240 80 L296 108 L240 136 Z" fill="#C6CAD1"/>
+      <path d="M184 108 L240 136 L240 151 L184 123 Z" fill="#9CA3AD"/>
+      <path d="M296 108 L240 136 L240 151 L296 123 Z" fill="#B2B8C0"/>
+      <path d="M204 36 L240 18 L276 36 L240 54 Z" fill="#0B0D11"/>
+      <rect x="235" y="31" width="10" height="10" fill="#6E94FF"/>
+    </svg>
+    <div>
+      <div class="display" style="font-size:clamp(24px,3vw,36px)">Built by quarter</div>
+      <div style="margin-top:22px; display:flex; flex-direction:column; gap:13px; max-width:340px">
+        <div style="display:flex; gap:14px"><span style="font:500 10px/1.7 var(--font-mono); color:var(--tx-3); width:24px">Q1</span><span style="font:400 13px/1.7 var(--font-ui); color:var(--tx-3)">Register foundation — signed off</span></div>
+        <div style="display:flex; gap:14px"><span style="font:500 10px/1.7 var(--font-mono); color:var(--tx-3); width:24px">Q2</span><span style="font:400 13px/1.7 var(--font-ui); color:var(--tx-3)">Convert &amp; native documents — signed off</span></div>
+        <div style="display:flex; gap:14px"><span style="font:500 10px/1.7 var(--font-mono); color:var(--blue); width:24px">Q3</span><span style="font:500 13px/1.7 var(--font-ui); color:var(--tx-1)">Hold-point automation — on the slab now</span></div>
+        <div style="display:flex; gap:14px"><span style="font:500 10px/1.7 var(--font-mono); color:var(--tx-3); width:24px">Q4</span><span style="font:400 13px/1.7 var(--font-ui); color:var(--tx-3)">Portfolio intelligence — drawn dashed</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>ILLUSTRATION · MODE 04 — FILLED ISOMETRY</span><span style="margin-left:auto">21 / 22</span></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Asite — BlueBand · Locked · Slides</span>
+    <span><a href="index.html">Language</a> · <a href="screens.html">Product</a> · <a href="web.html">Website</a> · <a href="slides.html">Slides</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.fnav a'));
+  if(!links.length) return;
+  var map = links.map(function(a){ return {a:a, el:document.querySelector(a.getAttribute('href'))}; })
+                 .filter(function(o){ return o.el; });
+  function onScroll(){
+    var pos = window.scrollY + 120, cur = null;
+    map.forEach(function(o){ if(o.el.offsetTop <= pos) cur = o; });
+    links.forEach(function(a){ a.classList.remove('on'); });
+    if(cur) cur.a.classList.add('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
