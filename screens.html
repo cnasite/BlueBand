@@ -97,15 +97,15 @@
 
   /* intelligence — a floating assistant, never a row in the stack */
   .band { position:absolute; right:26px; bottom:26px; z-index:6; width:min(400px, calc(100% - 52px));
-    background:var(--ai-wash), var(--white); box-shadow:var(--shadow-2); border-radius:var(--r);
-    padding:16px 18px; display:flex; flex-direction:column; gap:10px; }
-  .band .bhead { display:flex; align-items:center; gap:9px; }
+    background:var(--white); box-shadow:var(--shadow-2); border-radius:var(--r); border-top:2px solid var(--blue);
+    overflow:hidden; padding-bottom:16px; display:flex; flex-direction:column; gap:13px; }
+  .band .bhead { display:flex; align-items:center; gap:9px; background:var(--blue-tint); padding:13px 15px; border-bottom:1px solid var(--rule); }
   .band svg.xh { flex:none; stroke:var(--blue); fill:none; stroke-width:1.5; stroke-linecap:square; }
   .band .l { font:var(--text-label); letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); }
   .band .x { stroke:var(--tx-3); cursor:pointer; flex:none; margin-left:auto; }
-  .band p { font:400 13px/1.55 var(--font-ui); color:var(--tx-1); }
-  .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--tx-1); }
-  .btn-band { background:var(--blue); color:#fff; font:500 11px/1 var(--font-mono); padding:9px 13px; border:none; border-radius:var(--r); cursor:pointer; white-space:nowrap; align-self:flex-start; }
+  .band p { font:400 13px/1.55 var(--font-ui); color:var(--tx-1); padding:0 15px; }
+  .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--blue); }
+  .btn-band { background:var(--blue); color:#fff; font:500 11px/1 var(--font-mono); padding:9px 13px; border:none; border-radius:var(--r); cursor:pointer; white-space:nowrap; align-self:flex-start; margin:0 15px; }
 
   /* ===== Asite Intelligence — the floating assistant =====
      Pinned bottom-right of the canvas, never a row in the stack.
@@ -416,7 +416,7 @@
   <div class="wrap">
     <a class="nav-mark" href="index.html">
       <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-      <span>Asite</span>
+      <span>ASITE</span>
     </a>
     <a class="ntab" href="index.html">Language</a>
     <a class="ntab on" href="screens.html">Product</a>
@@ -462,7 +462,7 @@
       <div class="onb-bar">
         <div class="bar-id">
           <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-          <b style="font:600 15px/1 var(--font-ui); color:var(--tn-1)">asite</b>
+          <b style="font:600 15px/1 var(--font-ui); color:var(--tn-1)">ASITE</b>
         </div>
         <span style="font:var(--text-mono); font-size:10px; color:var(--tn-3); letter-spacing:0.08em">SETUP · 2 MIN</span>
       </div>
@@ -504,7 +504,7 @@
   <div class="app">
     <div class="onb">
       <div class="onb-bar">
-        <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b style="font:600 15px/1 var(--font-ui); color:var(--tn-1)">asite</b></div>
+        <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b style="font:600 15px/1 var(--font-ui); color:var(--tn-1)">ASITE</b></div>
         <span style="font:var(--text-mono); font-size:10px; color:var(--tn-3); letter-spacing:0.08em">THE COMMON DATA ENVIRONMENT</span>
       </div>
       <div class="onb-body" style="padding:80px 32px">
@@ -543,7 +543,7 @@
   </div>
   <div class="app">
     <div class="bar">
-      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite</b><span class="proj">ALL PROJECTS</span></div>
+      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE</b><span class="proj">ALL PROJECTS</span></div>
       <div class="bar-tools"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 L17 17"/></svg><span class="av">CN</span></div>
     </div>
     <div class="rail">
@@ -603,7 +603,7 @@
     <div class="bar">
       <div class="bar-id">
         <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-        <b>asite</b>
+        <b>ASITE</b>
         <span class="proj">BATTERSEA · PHASE 3</span>
       </div>
       <div class="bar-tools">
@@ -693,7 +693,7 @@
     <div class="bar">
       <div class="bar-id">
         <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-        <b>asite</b>
+        <b>ASITE</b>
         <span class="proj">BATTERSEA · PHASE 3</span>
       </div>
       <div class="bar-tools">
@@ -917,7 +917,7 @@
     <div class="bar">
       <div class="bar-id">
         <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-        <b>asite</b>
+        <b>ASITE</b>
         <span class="proj">BATTERSEA · PHASE 3</span>
       </div>
       <div class="bar-tools">
@@ -1049,7 +1049,7 @@
   </div>
   <div class="app">
     <div class="bar">
-      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite</b><span class="proj">BATTERSEA · PHASE 3</span></div>
+      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE</b><span class="proj">BATTERSEA · PHASE 3</span></div>
       <div class="bar-tools"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 L17 17"/></svg><span class="av">CN</span></div>
     </div>
     <div class="rail">
@@ -1195,7 +1195,7 @@
   </div>
   <div class="app">
     <div class="bar">
-      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite</b><span class="proj">BATTERSEA · PHASE 3</span></div>
+      <div class="bar-id"><svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE</b><span class="proj">BATTERSEA · PHASE 3</span></div>
       <div class="bar-tools"><svg width="16" height="16" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 L17 17"/></svg><span class="av">CN</span></div>
     </div>
     <div class="rail">
@@ -1417,7 +1417,7 @@
     <div class="bar">
       <div class="bar-id">
         <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-        <b>asite</b>
+        <b>ASITE</b>
         <span class="proj">BATTERSEA · PHASE 3</span>
       </div>
       <div class="bar-tools">
@@ -1489,7 +1489,7 @@
         <div class="bar">
           <div class="bar-id">
             <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-            <b>asite</b>
+            <b>ASITE</b>
             <span class="proj">BATTERSEA · PHASE 3</span>
           </div>
         </div>

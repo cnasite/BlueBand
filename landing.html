@@ -38,28 +38,64 @@
 
   /* marketing nav — brand left, links, blue CTA */
   .mnav { position:sticky; top:0; z-index:50; background:var(--black); }
-  .mnav .wrap { display:flex; align-items:center; gap:28px; height:64px; }
-  .mnav .brand { display:flex; align-items:center; gap:11px; margin-right:auto; text-decoration:none; }
-  .mnav .brand b { font:600 17px/1 var(--font-ui); color:var(--tn-1); }
+  .mnav .wrap { display:flex; align-items:center; gap:28px; height:64px; position:relative; }
+  .mnav .brand { display:flex; align-items:center; gap:10px; text-decoration:none; line-height:0; }
+  .mnav .mlinks { position:absolute; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:30px; }
+  .mnav .mactions { margin-left:auto; display:flex; align-items:center; gap:18px; }
+  .mnav .brand svg { display:block; transform:translateY(0.5px); }
+  .mnav .brand b { font:600 17px/1 var(--font-ui); letter-spacing:0.02em; color:var(--tn-1); }
   .mnav .lnk { font:500 13.5px/1 var(--font-ui); color:var(--tn-2); text-decoration:none;
     transition:color var(--t-fast) var(--ease); }
   .mnav .lnk:hover { color:var(--tn-1); }
   .mnav .sign { font:500 13.5px/1 var(--font-ui); color:var(--tn-2); text-decoration:none; }
   .mnav .sign:hover { color:var(--tn-1); }
-  @media (max-width:760px){ .mnav .lnk { display:none; } }
+  @media (max-width:760px){ .mnav .mlinks { display:none; } }
 
-  /* ============ HERO — CLEAN COMPOSITION (no photo behind text) ============ */
+  /* ============ HERO — TWO COLUMN: left content + right video reel ============ */
   .hero { position:relative; background:var(--blue-deep); overflow:hidden;
     border-bottom:2px solid var(--black); display:flex; flex-direction:column; justify-content:center;
-    padding:120px 0 80px; }
-  .hero .blueprint { position:absolute; right:-30px; top:50%; transform:translateY(-50%); opacity:1; z-index:0; }
+    padding:108px 0 76px; }
+  .hero .blueprint { position:absolute; right:-30px; top:50%; transform:translateY(-50%); opacity:0.6; z-index:0; }
   .hero .wrap { position:relative; z-index:2; }
-  .hero .kicker { color:var(--blue-bright); margin-bottom:24px; }
+  .hero .hgrid { display:flex; flex-direction:column; align-items:center; text-align:center; gap:52px; }
+  .hero .hcopy { min-width:0; max-width:860px; }
+  .hero .kicker { color:var(--blue-bright); margin-bottom:24px; justify-content:center; }
   .hero .kicker i { background:var(--blue-bright); }
-  .hero h1 { font:600 clamp(46px,6vw,80px)/1.03 var(--font-ui); letter-spacing:-0.028em;
-    color:#fff; max-width:900px; }
-  .hero .lede { margin:30px 0 0; max-width:580px; font:400 16.5px/1.75 var(--font-ui); color:#CFD8EC; }
-  .hero-cta { display:flex; gap:14px; margin-top:42px; align-items:center; flex-wrap:wrap; }
+  .hero h1 { font:600 clamp(42px,5vw,68px)/1.04 var(--font-ui); letter-spacing:-0.028em;
+    color:#fff; }
+  .hero .lede { margin:28px auto 0; max-width:640px; font:400 16px/1.72 var(--font-ui); color:#CFD8EC; }
+  .hero-cta { display:flex; gap:14px; margin-top:40px; align-items:center; justify-content:center; flex-wrap:wrap; }
+
+  /* the video / reel — framed widescreen stage, blue square play control */
+  .vreel { position:relative; min-width:0; width:calc(100vw - 372px); max-width:none; box-shadow:var(--shadow-2); border-radius:var(--r); overflow:hidden;
+    background:var(--black); border:1px solid rgba(255,255,255,0.08); }
+  .vreel .vstage { position:relative; aspect-ratio:16/9; overflow:hidden; background:#080A0E; cursor:pointer; }
+  .vreel .vframe { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    opacity:0; transition:opacity 1s var(--ease);
+    filter:grayscale(1) contrast(1.05) brightness(0.88); }
+  .vreel .vframe.on { opacity:1; }
+  /* navy duotone overlay keeps the photos on palette */
+  .vreel .vstage::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:linear-gradient(155deg, rgba(6,34,105,0.52) 0%, rgba(6,34,105,0.22) 52%, rgba(11,13,17,0.30) 100%); }
+  .vreel .vplay { position:absolute; z-index:3; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:66px; height:66px; border-radius:var(--r); border:none; background:var(--blue); cursor:pointer; padding:0;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.16), 0 8px 28px rgba(6,34,105,0.5);
+    transition:background var(--t-base) var(--ease), transform var(--t-base) var(--ease); }
+  .vreel .vstage:hover .vplay { background:var(--blue-press); transform:translate(-50%,-50%) scale(1.05); }
+  .vreel .vplay::after { content:""; display:block; width:0; height:0; margin-left:4px;
+    border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:17px solid #fff; }
+  .vreel.playing .vplay::after { margin-left:0; width:5px; height:18px; border:none;
+    background:#fff; box-shadow:9px 0 0 #fff; transform:translateX(-4px); }
+  .vreel .vtag { position:absolute; left:14px; top:13px; z-index:3; font:var(--text-mono); font-size:9.5px;
+    letter-spacing:0.08em; color:#fff; display:inline-flex; align-items:center; gap:7px; }
+  .vreel .vtag i { width:8px; height:8px; background:var(--blue-bright); flex:none; }
+  .vreel .vbar { position:relative; z-index:3; display:flex; align-items:center; gap:14px; padding:14px 18px;
+    border-top:1px solid rgba(255,255,255,0.10); background:rgba(8,10,14,0.72); }
+  .vreel .vbar b { font:600 13px/1.3 var(--font-ui); color:#fff; }
+  .vreel .vbar .mn { font:var(--text-mono); font-size:10px; letter-spacing:0.06em; color:#9FB0D4; white-space:nowrap; }
+  .vreel .vbar .tl { margin-left:auto; flex:0 0 120px; height:3px; background:rgba(255,255,255,0.18); overflow:hidden; }
+  .vreel .vbar .tl i { display:block; height:100%; width:0; background:var(--blue-bright); }
 
   /* the scale rule — BlueBand measurement device, on dark */
   .scale-rule { margin-top:80px; position:relative; height:64px; max-width:920px; }
@@ -73,16 +109,15 @@
   .scale-rule .mlbl { position:absolute; top:22px; font:var(--text-mono); font-size:10px; color:var(--blue-bright);
     letter-spacing:0.05em; white-space:nowrap; }
 
-  /* ============ proof strip — mono logos in ruled cells ============ */
-  .proof { display:flex; align-items:stretch; border-bottom:1px solid var(--rule); }
-  .proof > div { flex:1; display:flex; align-items:center; justify-content:center;
-    padding:30px 18px; border-left:1px solid var(--rule); text-align:center; }
-  .proof > div:first-child { border-left:none; flex:1.4; background:var(--black); }
-  .proof .pl { font:var(--text-label); letter-spacing:var(--track-label); text-transform:uppercase;
-    color:var(--tn-2); line-height:1.7; }
-  .proof img { height:26px; width:auto; opacity:0.78; filter:grayscale(1) contrast(1.1);
+  /* ============ trust band — DARK demarcation: one-line label, then logos ============ */
+  .trust { background:var(--black); border-bottom:1px solid #22262D; padding:44px 0 48px; text-align:center; }
+  .trust .tlbl { font:var(--text-label); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--tn-2); display:block; }
+  .trust .tlogos { display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+    gap:48px; margin-top:30px; }
+  .trust .tlogos img { height:34px; width:auto; opacity:0.7; filter:grayscale(1) brightness(1.7) contrast(1.05);
     transition:opacity var(--t-fast) var(--ease); }
-  .proof > div:hover img { opacity:1; }
+  .trust .tlogos img:hover { opacity:1; }
 
   /* ============ stats band — mono figures on black ============ */
   .numbers { background:var(--black); padding:88px 0; }
@@ -419,13 +454,15 @@
   @media (max-width:980px){
     .fgrid { grid-template-columns:repeat(2,1fr); }
     .mfgrid { grid-template-columns:repeat(2,1fr); }
+    /* hero stacks — media below the text */
+    .hero .hgrid { grid-template-columns:1fr; gap:48px; }
+    .hero .lede { max-width:none; }
+    .vreel { max-width:560px; }
   }
   @media (max-width:880px){
     .numbers .ngrid, .mf-grid, .eco .ecgrid { grid-template-columns:1fr; }
     .ncell { border-left:none; padding:0 0 32px; }
     .ncell:last-child { padding-bottom:0; }
-    .proof { flex-wrap:wrap; }
-    .proof > div { flex:1 1 33%; min-width:130px; }
     .case .grid, .secure .grid { grid-template-columns:1fr; gap:40px; }
     .case .figs { grid-template-columns:1fr; }
     .case .figs .fg { border-left:none; padding-left:0; }
@@ -446,6 +483,8 @@
   @media (max-width:560px){
     .fgrid { grid-template-columns:1fr; }
     .mkpis { grid-template-columns:repeat(2,1fr); }
+    .trust .tlogos { gap:30px 32px; }
+    .trust .tlogos img { height:29px; }
   }
 </style>
 </head>
@@ -469,14 +508,18 @@
   <div class="wrap">
     <a class="brand" href="#top">
       <svg width="24" height="25" viewBox="0 0 377 396"><use href="#amark"/></svg>
-      <b>asite</b>
+      <b>ASITE</b>
     </a>
-    <a class="lnk" href="#cde">Platform</a>
-    <a class="lnk" href="#docs">Solutions</a>
-    <a class="lnk" href="#numbers">Industries</a>
-    <a class="lnk" href="#security">Resources</a>
-    <a class="sign" href="#cta">Sign in</a>
-    <a class="btn btn-blue" href="#cta">Book a demo</a>
+    <div class="mlinks">
+      <a class="lnk" href="#cde">Platform</a>
+      <a class="lnk" href="#docs">Solutions</a>
+      <a class="lnk" href="#numbers">Industries</a>
+      <a class="lnk" href="#security">Resources</a>
+    </div>
+    <div class="mactions">
+      <a class="sign" href="#cta">Sign in</a>
+      <a class="btn btn-blue" href="#cta">Book a demo</a>
+    </div>
   </div>
 </nav>
 
@@ -494,13 +537,39 @@
     <rect x="518" y="187" width="14" height="14" fill="#6E94FF"/>
   </svg>
   <div class="wrap">
-    <div class="kicker"><i></i>The common data environment</div>
-    <h1>Build without limits.</h1>
-    <p class="lede">One record for everything you build — drawings, RFIs, forms and field data, versioned and auditable from bid to handover. Connect design, build and operation on a single platform, and improve information management, insight and profitability.</p>
-    <div class="hero-cta">
-      <a class="btn btn-blue" href="#cta" style="padding:15px 28px">Book a demo</a>
-      <a class="btn btn-linelight" href="#docs">Explore the platform <span class="k" style="color:#CBD8FB; border-color:rgba(255,255,255,0.4)">↵</span></a>
+    <div class="hgrid">
+      <!-- LEFT — content -->
+      <div class="hcopy">
+        <div class="kicker"><i></i>The common data environment</div>
+        <h1>Build without limits.</h1>
+        <p class="lede">One record for everything you build — drawings, RFIs, forms and field data, versioned and auditable from bid to handover. Connect design, build and operation on a single platform, and improve information management, insight and profitability.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="#cta" style="padding:15px 28px">Book a demo</a>
+          <a class="btn btn-linelight" href="#docs">Explore the platform <span class="k" style="color:#CBD8FB; border-color:rgba(255,255,255,0.4)">↵</span></a>
+        </div>
+      </div>
+
+      <!-- RIGHT — video / reel -->
+      <div class="vreel" id="hreel">
+        <div class="vstage">
+          <span class="vtag"><i></i>PRODUCT TOUR · ON THE REGISTER</span>
+          <img class="vframe on" src="https://images.unsplash.com/photo-1751808830304-51c95ed33b10?w=1200&q=72&auto=format&fit=crop" alt="Tower cranes against the sky" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1758518732175-5d608ba3abdf?w=1200&q=72&auto=format&fit=crop" alt="Project team reviewing the register in a meeting" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1635712707475-6038e8bf5068?w=1200&q=72&auto=format&fit=crop" alt="Metro station infrastructure under construction" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=1200&q=72&auto=format&fit=crop" alt="Civil engineer on a construction site" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1762896498171-32c406e0144f?w=1200&q=72&auto=format&fit=crop" alt="City skyline under construction" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1716703435453-a7733d600d68?w=1200&q=72&auto=format&fit=crop" alt="Project team around the table" loading="lazy">
+          <img class="vframe" src="https://images.unsplash.com/photo-1664190425588-a2c96bc61abb?w=1200&q=72&auto=format&fit=crop" alt="Airport terminal under construction" loading="lazy">
+          <button class="vplay" id="hplay" type="button" aria-label="Play or pause the reel"></button>
+        </div>
+        <div class="vbar">
+          <b>Watch: the register holds the line</b>
+          <span class="mn">02:14 · PRODUCT TOUR</span>
+          <span class="tl"><i id="hprog"></i></span>
+        </div>
+      </div>
     </div>
+
     <div class="scale-rule" role="img" aria-label="Asite on the scale: 2001 to today, 2.2M projects, £300 billion delivered, ISO 19650 native">
       <div class="line"></div>
       <span class="tick" style="left:0%"></span><span class="lbl" style="left:0%; transform:none">2001</span>
@@ -516,15 +585,19 @@
   </div>
 </header>
 
-<!-- ============ 2 · PROOF STRIP — mono logos ============ -->
-<section class="proof" aria-label="Trusted by">
-  <div><span class="pl">Trusted on the<br>world's hardest builds</span></div>
-  <div><img src="assets/logos/TFL-mono.png" alt="Transport for London"></div>
-  <div><img src="assets/logos/Laing-mono.png" alt="Laing O'Rourke"></div>
-  <div><img src="assets/logos/Kier-mono.png" alt="Kier"></div>
-  <div><img src="assets/logos/McLaren-mono.png" alt="McLaren Construction"></div>
-  <div><img src="assets/logos/Berkeley-mono.png" alt="Berkeley Group"></div>
-  <div><img src="assets/logos/Royal-mono.png" alt="Royal BAM"></div>
+<!-- ============ 2 · TRUST BAND — dark demarcation: one-line label, then logos ============ -->
+<section class="trust" aria-label="Trusted by">
+  <div class="wrap">
+    <span class="tlbl">Trusted on the world's hardest builds</span>
+    <div class="tlogos">
+      <img src="assets/logos/TFL-mono.png" alt="Transport for London">
+      <img src="assets/logos/Laing-mono.png" alt="Laing O'Rourke">
+      <img src="assets/logos/Kier-mono.png" alt="Kier">
+      <img src="assets/logos/McLaren-mono.png" alt="McLaren Construction">
+      <img src="assets/logos/Berkeley-mono.png" alt="Berkeley Group">
+      <img src="assets/logos/Royal-mono.png" alt="Royal BAM">
+    </div>
+  </div>
 </section>
 
 <!-- ============ 3 · NUMBERS BAND ============ -->
@@ -570,7 +643,7 @@
       <div class="mock">
         <div class="mbar">
           <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-          <b>asite</b><span class="proj">BATTERSEA · PHASE 3</span>
+          <b>ASITE</b><span class="proj">BATTERSEA · PHASE 3</span>
           <span class="av">CN</span>
         </div>
         <div class="mrail"><span class="on">Dashboard</span><span>Documents</span><span>Workflows</span><span>Forms</span><span>Models</span><span>Reports</span></div>
@@ -651,6 +724,12 @@
         <p>Progress, holds and register health read the same from the site hut to the boardroom — one traffic grammar, always current.</p>
       </div>
     </div>
+
+    <!-- slim contained editorial image moment — palette-treated, framed, not full-bleed -->
+    <div class="plate" style="height:220px; margin-top:64px">
+      <img src="https://images.unsplash.com/photo-1635712707475-6038e8bf5068?w=1200&q=72&auto=format&fit=crop" alt="Major infrastructure programme under construction">
+      <span class="pcap"><i></i>ONE RECORD · BID TO HANDOVER · AUDITED SINCE 2001</span>
+    </div>
   </div>
 </section>
 
@@ -685,7 +764,7 @@
       <div class="mock">
         <div class="mbar">
           <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-          <b>asite</b><span class="proj">BATTERSEA · PHASE 3</span>
+          <b>ASITE</b><span class="proj">BATTERSEA · PHASE 3</span>
           <span class="av">CN</span>
         </div>
         <div class="mrail"><span>Dashboard</span><span class="on">Documents</span><span>Workflows</span><span>Forms</span><span>Models</span><span>Reports</span></div>
@@ -724,7 +803,7 @@
         </div>
         <div class="svis">
           <div class="smock">
-            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite</b><span class="proj">FILES · STRUCTURE</span></div>
+            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE</b><span class="proj">FILES · STRUCTURE</span></div>
             <div class="smbody">
               <div class="mfsec" style="padding:0 0 10px">Folders</div>
               <div class="mfgrid" style="padding:0; grid-template-columns:repeat(2,1fr)">
@@ -751,7 +830,7 @@
         </div>
         <div class="svis">
           <div class="smock">
-            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite · Convert</b><span class="proj">VERIFY &amp; STORE</span></div>
+            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE · Convert</b><span class="proj">VERIFY &amp; STORE</span></div>
             <div class="smbody">
               <span style="font:500 9.5px/1 var(--font-mono); letter-spacing:0.08em; color:var(--tx-3)">EXTRACTED DOCUMENT</span>
               <div class="mxf"><div class="mxl">Title <span class="u-badge ok"><i></i>98%</span></div><div class="mxv">Groundworks Package 2 — Subcontractor Brief</div></div>
@@ -772,7 +851,7 @@
         </div>
         <div class="svis">
           <div class="smock">
-            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite · Verify</b><span class="proj">DR-1182 · INTAKE QA</span></div>
+            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE · Verify</b><span class="proj">DR-1182 · INTAKE QA</span></div>
             <div class="smbody">
               <div class="sreg"><span class="rref">CHECK</span><span class="rt">Title block complete</span><span class="u-badge ok"><i></i>PASS</span></div>
               <div class="sreg"><span class="rref">CHECK</span><span class="rt">Naming · BS 1192</span><span class="u-badge ok"><i></i>PASS</span></div>
@@ -794,7 +873,7 @@
         </div>
         <div class="svis">
           <div class="smock">
-            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>asite · Docs</b><span class="proj">SITE QUALITY PLAN · V7</span></div>
+            <div class="smbar"><svg width="16" height="17" viewBox="0 0 377 396"><use href="#amark"/></svg><b>ASITE · Docs</b><span class="proj">SITE QUALITY PLAN · V7</span></div>
             <div class="smbody" style="padding:18px">
               <div style="font:600 15px/1.3 var(--font-ui); color:var(--tx-1)">Site Quality Plan — Phase 3</div>
               <div class="mdprops" style="margin:10px 0 16px"><span class="mtag2">DOC-0091</span><span class="mtag2">ISO 19650 §5</span></div>
@@ -843,7 +922,7 @@
       <div class="mock">
         <div class="mbar">
           <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-          <b>asite</b><span class="proj">BATTERSEA · PHASE 3</span>
+          <b>ASITE</b><span class="proj">BATTERSEA · PHASE 3</span>
           <span class="av">CN</span>
         </div>
         <div class="mrail"><span>Dashboard</span><span>Documents</span><span>Workflows</span><span>Forms</span><span class="on">Reports</span></div>
@@ -1041,9 +1120,9 @@
   <div class="wrap">
     <div class="mf-grid">
       <div class="col">
-        <div style="display:flex; align-items:center; gap:10px; margin-bottom:18px">
-          <svg width="26" height="27" viewBox="0 0 377 396"><use href="#amark"/></svg>
-          <b style="font:600 16px/1 var(--font-ui); color:var(--tn-1)">asite</b>
+        <div style="display:flex; align-items:center; gap:10px; line-height:0; margin-bottom:18px">
+          <svg width="26" height="27" viewBox="0 0 377 396" style="display:block; transform:translateY(1px)"><use href="#amark"/></svg>
+          <b style="display:block; margin:0; font:600 16px/1 var(--font-ui); letter-spacing:0.02em; color:var(--tn-1)">ASITE</b>
         </div>
         <p class="desc">The common data environment for the built world. Exact, repeatable, signed off — from concept to completion, and beyond.</p>
       </div>
@@ -1062,6 +1141,52 @@
 <div class="backdock">
   <a class="backlink" href="index.html">‹ BLUEBAND · BACK TO THE SPEC</a>
 </div>
+
+<script>
+(function(){
+  var reel = document.getElementById('hreel');
+  if(!reel) return;
+  var frames = reel.querySelectorAll('.vframe'),
+      prog = document.getElementById('hprog'),
+      btn = document.getElementById('hplay'),
+      stage = reel.querySelector('.vstage');
+  var i = 0, n = frames.length, timer = null, dur = 3600, playing = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(k){
+    for(var j=0;j<n;j++){ frames[j].classList.toggle('on', j===k); }
+    if(prog){
+      prog.style.transition = 'none';
+      prog.style.width = '0%';
+      void prog.offsetWidth;                 /* reflow so the bar restarts */
+      if(playing && !reduce){
+        prog.style.transition = 'width ' + dur + 'ms linear';
+        prog.style.width = '100%';
+      }
+    }
+  }
+  function step(){ i = (i + 1) % n; show(i); }
+  function play(){
+    if(playing) return;
+    playing = true; reel.classList.add('playing');
+    show(i);
+    timer = setInterval(step, dur);
+  }
+  function pause(){
+    playing = false; reel.classList.remove('playing');
+    if(timer){ clearInterval(timer); timer = null; }
+    if(prog){                                 /* freeze the progress line where it is */
+      var w = getComputedStyle(prog).width;
+      prog.style.transition = 'none';
+      prog.style.width = w;
+    }
+  }
+  function toggle(){ playing ? pause() : play(); }
+  if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
+  if(stage) stage.addEventListener('click', toggle);
+  show(0);
+})();
+</script>
 
 </body>
 </html>

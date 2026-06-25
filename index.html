@@ -121,11 +121,11 @@
   .tabs2 { display:flex; border-bottom:1px solid var(--rule); width:100%; }
   .tabs2 span { font:500 13px/1 var(--font-ui); color:var(--tx-2); padding:11px 2px; margin-right:24px; border-bottom:2px solid transparent; cursor:pointer; }
   .tabs2 span.on { color:var(--tx-1); border-bottom-color:var(--blue); }
-  .band { background:var(--ai-wash), var(--white); box-shadow:var(--shadow-2); border-radius:var(--r); display:flex; flex-direction:column; gap:10px; padding:16px 18px; max-width:400px; }
-  .band .bhead { display:flex; align-items:center; gap:9px; }
+  .band { background:var(--white); box-shadow:var(--shadow-2); border-radius:var(--r); border-top:2px solid var(--blue); overflow:hidden; display:flex; flex-direction:column; gap:12px; padding-bottom:16px; max-width:400px; }
+  .band .bhead { display:flex; align-items:center; gap:9px; background:var(--blue-tint); padding:12px 15px; border-bottom:1px solid var(--rule); }
   .band .l { font:var(--text-label); letter-spacing:0.1em; text-transform:uppercase; color:var(--blue); }
-  .band p { font:400 13px/1.55 var(--font-ui); color:var(--tx-1); }
-  .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--tx-1); }
+  .band p { font:400 13px/1.55 var(--font-ui); color:var(--tx-1); padding:0 15px; }
+  .band .mono { font:var(--text-mono); font-size:11.5px; color:var(--blue); }
 
   /* data entry — rectangles with a black baseline */
   .fgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--rule); box-shadow:var(--shadow-1); border-radius:var(--r); overflow:hidden; }
@@ -254,7 +254,7 @@
   <div class="wrap">
     <a class="nav-mark" href="index.html">
       <svg width="20" height="21" viewBox="0 0 377 396"><use href="#amark"/></svg>
-      <span>Asite</span>
+      <span>ASITE</span>
     </a>
     <a class="ntab on" href="index.html">Language</a>
     <a class="ntab" href="screens.html">Product</a>
@@ -309,7 +309,7 @@
     <div class="stage2">
       <div class="stage-cell stage-black">
         <svg width="60" height="63" viewBox="0 0 377 396"><use href="#amark"/></svg>
-        <span class="word">asite</span>
+        <span class="word">ASITE</span>
       </div>
       <div class="stage-cell stage-white on-light">
         <svg width="104" height="109" viewBox="0 0 377 396"><use href="#amark"/></svg>
